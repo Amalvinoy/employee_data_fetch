@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-2xl p-8 bg-white rounded-xl shadow-lg border border-gray-200">
+        <h2 class="text-2xl font-bold mb-6 text-center text-blue-700">Add Employee Details</h2>
+        <form id="employeeForm" class="space-y-4 mb-8">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="empId" class="block text-sm font-medium text-gray-700">Employee ID</label>
+                    <input type="text" id="empId" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required />
+                </div>
+                <div>
+                    <label for="empName" class="block text-sm font-medium text-gray-700">Name</label>
+                    <input type="text" id="empName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required />
+                </div>
+                <div>
+                    <label for="empAddress" class="block text-sm font-medium text-gray-700">Address</label>
+                    <input type="text" id="empAddress" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required />
+                </div>
+                <div>
+                    <label for="empDesignation" class="block text-sm font-medium text-gray-700">Designation</label>
+                    <input type="text" id="empDesignation" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required />
+                </div>
+                <div>
+                    <label for="empExperience" class="block text-sm font-medium text-gray-700">Experience (years)</label>
+                    <input type="number" id="empExperience" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required />
+                </div>
+                <div>
+                    <label for="empSalary" class="block text-sm font-medium text-gray-700">Salary</label>
+                    <input type="number" id="empSalary" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required />
+                </div>
+            </div>
+            <button onclick="addEmployee()" type="submit" class="w-full py-3 px-5 text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-semibold rounded-lg text-lg shadow-md transition">Add Employee</button>
+        </form>
+        <div class="mb-4">
+            <label for="searchId" class="block text-sm font-medium text-gray-700">Search by Employee ID</label>
+            <input type="text" id="searchId" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="Enter Employee ID" />
+            <button onclick="searchEmployee()" class="mt-2 w-full py-2 px-4 text-white bg-purple-600 hover:bg-purple-700 rounded-lg font-medium">Search</button>
+        </div>
+        <table class="min-w-full bg-white border border-gray-200 rounded-lg overflow-hidden">
+            <thead class="bg-blue-100">
+                <tr>
+                    <th class="py-2 px-4 border-b">ID</th>
+                    <th class="py-2 px-4 border-b">Name</th>
+                    <th class="py-2 px-4 border-b">Address</th>
+                    <th class="py-2 px-4 border-b">Designation</th>
+                    <th class="py-2 px-4 border-b">Experience</th>
+                    <th class="py-2 px-4 border-b">Salary</th>
+                </tr>
+            </thead>
+            <tbody id="employeeTable">
+                <!-- Employee rows will appear here -->
+            </tbody>
+        </table>
+    </div>
+    <script>
+        function addEmployee(){
+            const emp={
+                id:empId.value,
+                name:empName.value,
+                address:empAddress.value,
+                designation:empDesignation.value,
+                experience:empExperience.value,
+                salary:empSalary.value
+            }
+            if(emp.id=="" || emp.name=="" || emp.address=="" || emp.designation=="" || emp.experience=="" || emp.salary==""){
+                alert("Please fill all the fields")
+            }
+            else{
+
+                if(emp.id in localStorage){
+                    alert("Employee with ID " + emp.id + " already exists.");
+                }
+                else{
+                    localStorage.setItem(emp.id,JSON.stringify(emp))
+                    alert("Employee added successfully")
+                }
+            }
+        }
+
+        function searchEmployee(){
+            const searchvalue =searchId.value
+            if(searchvalue in localStorage){
+                const emp = JSON.parse(localStorage.getItem(searchvalue));
+                employeeTable.innerHTML=`
+                <tr>
+                    <td class="py-2 px-4 border-b">${emp.id}</td>
+                    <td class="py-2 px-4 border-b">${emp.name}</td>
+                    <td class="py-2 px-4 border-b">${emp.address}</td>
+                    <td class="py-2 px-4 border-b">${emp.designation}</td>
+                    <td class="py-2 px-4 border-b">${emp.experience}</td>
+                    <td class="py-2 px-4 border-b">${emp.salary}</td>
+                </tr>
+            `
+            }
+            else
+            {
+                alert("Employee not found");
+            }
+        }
+    </script>
+</body>
+</html>
